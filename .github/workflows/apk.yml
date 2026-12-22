@@ -19,7 +19,8 @@ jobs:
         with: {distribution: temurin, java-version: '21'}
       - uses: actions/setup-node@v4
         with: {node-version: '22', cache: npm, cache-dependency-path: app/package-lock.json}
-      - uses: android-actions/setup-android@v3
+      - name: SDK d'Android (ja instal·lat a la màquina de GitHub)
+        run: echo "sdk.dir=$ANDROID_HOME" > android/local.properties && yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
       - run: npm ci
       - run: npm run sync
       - name: Compila
