@@ -1,0 +1,3 @@
+Aquí van los MP3 de cada parada y index.json. Se generan con tools/genera_audios.py
+(o con la acción «Genera els àudios» de GitHub). Si esta carpeta está vacía, la guía
+usa la voz del dispositivo.

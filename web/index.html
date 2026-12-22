@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Audioguia del Santuari de la Mare de Déu de la Salut de Sabadell: recorregut comentat amb lectura en veu alta.">
+<meta name="theme-color" content="#1a2b6b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="La Salut">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Santuari de la Salut</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, quiet and devotional: a pocket audioguide for pilgrims
+   IDEA a stained-glass window: ultramarine fields, ruby accent, lead-line rules
+   PICTURE the neo-Romanesque façade with its mosaic tympanum and modernista bell tower on the Sant Iscle ridge
+   COLOUR white ground, ultramarine #233a8f dominant, ruby #a3203a accent, soft glass blue planes
+   TYPE Cormorant Garamond 600 for numbers and titles + Source Sans 3 for text
+   LAYOUT index: scene band, title + number search, list of stations; stop: big number + title, image, text column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1426);--ink:light-dark(#151a2c,#eef0f8);--mut:light-dark(#545b72,#aab1c9);--blue:light-dark(#233a8f,#8fa6ff);--deep:light-dark(#1a2b6b,#1c2650);--glass:light-dark(#e8ecfa,#182042);--ruby:light-dark(#a3203a,#ff7d93);--line:light-dark(#d4d9ea,#2b3560);--fs:17px}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(5vw,16px)}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+header.top .wrap{display:flex;align-items:center;gap:12px;min-height:56px;flex-wrap:wrap}
+.brand{font:600 20px/1.1 "Cormorant Garamond",Georgia,serif;text-decoration:none;color:var(--blue);flex:1}
+.back{font-weight:600;font-size:15px;text-decoration:none;color:var(--blue);padding:10px 0}
+.scene{background:var(--deep);height:clamp(190px,30vw,300px);overflow:hidden}
+.scene svg{display:block;width:100%;height:100%}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,50px)}
+.lede{color:var(--mut);max-width:60ch;margin:8px 0 0}
+form.go{display:flex;gap:8px;margin:20px 0 8px;max-width:420px}
+form.go input{flex:1;font:16px "Source Sans 3",sans-serif;padding:0 14px;height:48px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+form.go input:focus{outline:2px solid var(--blue);outline-offset:1px}
+button{font:600 15px "Source Sans 3",sans-serif;height:48px;padding:0 18px;border-radius:10px;border:0;background:var(--blue);color:var(--bg);cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ruby);outline-offset:2px}
+.msg{min-height:22px;color:var(--ruby);font-size:14px}
+.idx{list-style:none;margin:16px 0 48px;padding:0}
+.st{border-top:1px solid var(--line)}
+.st>a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 0;text-decoration:none}
+.num{font:600 clamp(40px,6vw,58px)/1 "Cormorant Garamond",Georgia,serif;color:var(--blue);width:1.6em;font-variant-numeric:lining-nums}
+.tag{display:block;font-size:13px;color:var(--ruby);font-weight:600}
+.st h2{font-size:clamp(22px,3vw,28px)}
+.thumb{width:64px;height:64px;border-radius:10px;background:repeating-linear-gradient(135deg,var(--glass) 0 8px,var(--bg) 8px 16px);border:1px solid var(--line)}
+.subs{list-style:none;margin:0 0 14px;padding:0 0 0 calc(1.6em + 16px);font-size:clamp(40px,6vw,58px)}
+.subs li{font-size:15px;border-top:1px dashed var(--line)}
+.subs a{display:flex;gap:14px;padding:10px 0;text-decoration:none}
+.subs b{color:var(--blue);width:3em;flex:none;font-variant-numeric:tabular-nums}
+.stop{padding:28px 0 56px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.big{font:600 clamp(80px,14vw,150px)/.85 "Cormorant Garamond",Georgia,serif;color:var(--blue)}
+.big span{color:var(--line)}
+.head h1{margin-top:10px}
+dl.fitxa{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:20px 0 0;font-size:15px;padding-top:14px;border-top:1px solid var(--line)}
+dl.fitxa dt{font-weight:600}
+dl.fitxa dd{margin:0;color:var(--mut)}
+.ph{aspect-ratio:4/3;border-radius:14px;border:1px solid var(--line);background:repeating-linear-gradient(135deg,var(--glass) 0 14px,var(--bg) 14px 28px);display:grid;place-items:center;padding:24px;text-align:center}
+.ph p{margin:0;background:var(--bg);padding:10px 14px;border-radius:8px;font-size:14px;color:var(--mut);max-width:34ch}
+.ph strong{display:block;color:var(--ink)}
+.audio{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:6px 16px 6px 6px;height:56px;border:1px solid var(--line);border-radius:999px;font:600 15px "Source Sans 3",sans-serif;color:var(--ink);background:var(--bg);text-align:left}
+.audio i{width:44px;height:44px;border-radius:50%;background:var(--blue);color:var(--bg);flex:none;display:grid;place-items:center;font-style:normal}
+.audio small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.audio:disabled{opacity:.6;cursor:default}
+.audio[hidden]{display:none}
+.player{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10;width:min(560px,calc(100vw - 24px));display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:var(--bg);border:1px solid var(--line);box-shadow:0 6px 24px rgb(0 0 0/.18);overflow:hidden}
+.player[hidden]{display:none}
+.player button{height:44px;min-width:44px;padding:0 8px;border-radius:999px;background:transparent;color:var(--ink);font-size:16px}
+.player button.main{background:var(--blue);color:var(--bg);width:44px}
+.player button.rate{font-size:14px;font-variant-numeric:tabular-nums;background:var(--glass);color:var(--blue)}
+.player .sec{flex:1;font-size:14px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
+.player .prog{position:absolute;left:20px;right:20px;bottom:0;height:2px;background:var(--ruby);transform-origin:left;transition:transform .3s}
+.tset{position:fixed;z-index:11;right:max(12px,calc(50vw - 280px));bottom:84px;width:min(300px,calc(100vw - 24px));background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgb(0 0 0/.2);padding:14px 16px}
+.tset[hidden]{display:none}
+.tset label,.tset .lab{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin:10px 0 6px}
+.tset .chips{display:flex;gap:6px;flex-wrap:wrap}
+.tset .chips button{height:36px;padding:0 10px;background:var(--glass);color:var(--blue);font-size:14px}
+.tset .chips button[aria-checked=true]{background:var(--blue);color:var(--bg)}
+.tset select{width:100%;height:44px;font:16px "Source Sans 3",sans-serif;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 8px}
+.tset input[type=range]{width:100%;accent-color:var(--blue)}
+.tset p{font-size:13px;color:var(--mut);margin:8px 0 0}
+::highlight(tts-reading){background-color:color-mix(in srgb,var(--blue) 22%,transparent)}
+.tts-reading{border-radius:6px;background:color-mix(in srgb,var(--blue) 12%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 12%,transparent)}
+body.playing .stop{padding-bottom:110px}
+.player .time{flex:none;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 2px}
+#aplayer{gap:2px}
+#aplayer button{padding:0 6px;min-width:40px}
+#aplayer button.main{width:44px}
+.player input[type=range]{flex:1;accent-color:var(--ruby);height:44px;margin:0 4px;min-width:60px}
+.dl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 40px;padding:14px 16px;border:1px solid var(--line);border-radius:12px}
+.dl p{margin:0;flex:1;min-width:200px;font-size:15px;color:var(--mut)}
+.dl button{height:44px}
+.tools{display:flex;gap:8px;margin:32px 0 8px;align-items:center;flex-wrap:wrap}
+.tools button{background:var(--glass);color:var(--blue);height:44px;min-width:48px}
+.tools small{color:var(--mut);margin-left:6px}
+.txt{max-width:66ch;font-size:var(--fs)}
+.txt p{margin:0 0 1em}
+.txt blockquote{margin:1.2em 0;padding-left:16px;border-left:3px solid var(--ruby);font:italic 600 1.25em/1.3 "Cormorant Garamond",Georgia,serif}
+.txt ul{padding-left:1.2em}
+.here{margin-top:32px}
+.here h3{font-size:24px;margin-bottom:6px}
+.here ul{list-style:none;padding:0;margin:0}
+.here li{border-top:1px solid var(--line)}
+.here a{display:flex;gap:14px;padding:12px 0;text-decoration:none}
+.here b{color:var(--blue);width:3em;flex:none}
+nav.pn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:40px}
+nav.pn a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;text-decoration:none}
+nav.pn a small{display:block;color:var(--ruby);font-weight:600;font-size:13px}
+nav.pn a.nx{text-align:right;grid-column:2}
+.note{font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding:16px 0 32px}
+@media(max-width:700px){.head{grid-template-columns:minmax(0,1fr)}.thumb{display:none}.st>a{grid-template-columns:auto minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){main{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="#index">Santuari de la Salut · Audioguia</a><a class="back" id="back" href="#index" hidden>← Torna a l'índex</a></div></header>
+<div id="app"><p class="wrap" style="padding-top:24px">Carregant la guia…</p></div>
+<div class="player" id="player" role="group" aria-label="Reproductor de veu" hidden>
+<button id="tprev" aria-label="Frase anterior">⏮</button>
+<button class="main" id="tplay" aria-label="Pausa">❚❚</button>
+<button id="tnext" aria-label="Frase següent">⏭</button>
+<span class="sec" id="tsec"></span>
+<button class="rate" id="trate" aria-label="Velocitat">1×</button>
+<button id="tcfg" aria-label="Ajustos de veu" aria-expanded="false">⚙</button>
+<button id="tstop" aria-label="Atura la lectura">✕</button>
+<span class="prog" id="tprog" aria-hidden="true"></span>
+</div>
+<div class="player" id="aplayer" role="group" aria-label="Reproductor d'àudio" hidden>
+<button class="main" id="aplay" aria-label="Pausa">❚❚</button>
+<button id="aback" aria-label="Enrere 10 segons">−10</button>
+<input type="range" id="aseek" min="0" max="100" step="0.1" value="0" aria-label="Posició de l'àudio">
+<span class="time" id="atime">0:00</span>
+<button id="afwd" aria-label="Endavant 10 segons">+10</button>
+<button class="rate" id="arate" aria-label="Velocitat">1×</button>
+<button id="astop" aria-label="Tanca l'àudio">✕</button>
+</div>
+<div class="tset" id="tset" role="dialog" aria-label="Ajustos de veu" hidden>
+<div class="lab">Velocitat</div>
+<div class="chips" id="trates" role="radiogroup" aria-label="Velocitat"></div>
+<label for="tpitch">To <span id="tpv">1.0</span></label>
+<input type="range" id="tpitch" min="0.5" max="2" step="0.1" value="1">
+<label for="tvoice">Veu</label>
+<select id="tvoice"></select>
+<p id="tnow"></p>
+<p>★ Veu en línia: la més natural. Necessita internet; si no n'hi ha, es fa servir la mateixa veu instal·lada al mòbil.</p>
+<button type="button" id="tinstall" hidden style="margin-top:8px;width:100%;background:var(--glass);color:var(--blue)">Instal·la veus al mòbil</button>
+<p id="thint">No hi ha cap veu catalana en aquest navegador. A Android: Ajustos › Accessibilitat › Sortida de text a veu › Motor de Google › Instal·la dades de veu › Català. A l'ordinador, Microsoft Edge té veus catalanes en línia molt naturals.</p>
+</div>
+<script>
+{
+const S=[
+{c:'1',tag:'Estació 01 · Exterior',t:'Benvinguda: la carena de Sant Iscle',f:[['Lloc','Aparcament i mirador'],['Durada','5 minuts']],img:'Panoràmica des de l\'aparcament cap a Montserrat i Sant Llorenç',p:[
+'Benvingut al Santuari de la Mare de Déu de la Salut de Sabadell. Abans d\'entrar, atura\'t un moment aquí, a l\'aparcament: som a dalt de la carena que la gent anomena de Sant Iscle.',
+'Gira\'t a poc a poc i contempla el paisatge. A l\'oest s\'alça la silueta inconfusible de Montserrat, amb el seu monestir. Més a prop, la muntanya de Sant Llorenç i el Puig de la Creu; cap al nord, Guanta, el Puiggraciós i el Montseny; i, tancant l\'horitzó pel sud, la serra de Collserola.',
+'Un lloc així, alt, assolellat i fàcil de defensar, va atreure els primers pobladors d\'aquestes terres: els ibers. Ells protegien els seus poblats amb muralles, i no sense motiu. Pensa que, entre altres perills, a Catalunya encara hi havia llops a principis del segle XX.',
+'Durant la visita recorrerem prop de dos mil anys d\'història: des de la vil·la romana que va ser el bressol de Sabadell fins al santuari actual, ple de símbols que t\'anirem desxifrant. Introdueix el número de cada punt a l\'audioguia i deixa\'t portar pel relat.']},
+
+{c:'2',tag:'Estació 02 · Arqueologia',t:'Arragona, el bressol de Sabadell',f:[['Època','Ibèrica i romana, segles II aC – V dC'],['Lloc','Passeig del Santuari'],['On es conserva','Museu d\'Història de Sabadell']],img:'El passeig amb el monòlit al fons',p:[
+'Camina pel passeig i imagina\'l fa dos mil anys. Sobre les restes d\'un poblat ibèric, els romans hi van aixecar una vil·la anomenada Arragona: una mena d\'hostal i alhora d\'explotació agrícola. Avui es considera l\'inici, el bressol, de la població de Sabadell.',
+'Al segle II abans de Crist, Catalunya va passar a mans dels romans, que la van governar fins al segle V, quan hi van arribar els visigots. A Santiga, no gaire lluny d\'aquí, es va trobar un cas semblant, també amb una vil·la romana.',
+'Tot això va quedar sota terra, oblidat, durant uns mil sis-cents anys. No va ser fins a les excavacions del primer terç del segle XX que van tornar a sortir a la llum.'],sub:['2.1','2.2','2.3','2.4']},
+{c:'2.1',t:'Un ramal de la Via Augusta',f:[['Font','Vasos de Vicarello, segles I–II dC']],img:'Reproducció dels vasos de Vicarello (Museu d\'Història de Sabadell)',p:[
+'Per aquí hi passava un ramal de la Via Augusta, la gran calçada que unia Cadis amb Roma.',
+'Ho sabem gràcies a quatre vasos de plata en forma de cilindre, d\'uns vint centímetres d\'alçada, trobats a Vicarello, a la regió italiana del Laci, entre 1852 i 1863. Són dels segles I i II després de Crist, i porten gravat l\'itinerari de la via amb les distàncies entre els llocs on els viatgers podien avituallar-se. Són els anomenats vasos Apol·linars.',
+'Si vols veure\'ls de prop, al Museu d\'Història de Sabadell n\'hi ha una reproducció.']},
+{c:'2.2',t:'Els dòliums',f:[['Trobats','Primer terç del segle XX'],['Quantitat','Uns 68']],img:'Dòlium exposat al Museu d\'Història de Sabadell',p:[
+'A les excavacions es van trobar uns seixanta-vuit dòliums. Eren gerres de terrissa enormes, colgades a terra, on els romans guardaven el gra, el vi i altres productes del camp.',
+'Tantes gerres ens diuen que Arragona no era una simple casa: era una explotació agrària important, capaç d\'emmagatzemar collites senceres.']},
+{c:'2.3',t:'El mosaic de Neptú',f:[['Trobat','1934, per Vicenç Renom'],['Lloc original','Sota el presbiteri de l\'antiga ermita']],img:'Mosaic de Neptú (Museu d\'Història de Sabadell)',p:[
+'L\'any 1934, en Vicenç Renom va fer excavacions sota l\'enrajolat del presbiteri de l\'antiga ermita. I hi va aparèixer una sorpresa: un mosaic romà que representa el déu Neptú.',
+'Probablement decorava una sala de banys de la vil·la. Fixa\'t en la ironia: allà on durant segles s\'havia pregat a la Mare de Déu, abans s\'hi havien banyat els romans sota la mirada del déu del mar.']},
+{c:'2.4',t:'El monòlit de 1949',f:[['Any','1949'],['Inscripció','En llatí']],img:'Monòlit del passeig i detall de la inscripció',p:[
+'Per recordar totes aquestes troballes, l\'any 1949 es va aixecar el monòlit que tens al passeig. La seva inscripció llatina diu, traduïda:'],q:'En aquest lloc hi hagué el bressol de la nostra ciutat, dita Arragona.',p2:['Els dòliums, el mosaic i altres peces es guarden avui al Museu d\'Història de Sabadell.']},
+
+{c:'3',tag:'Estació 03 · Escultura · 1948',t:'Monument al Dr. Fèlix Sardà i Salvany',f:[['Any','1948'],['Escultor','Camil Fàbregas'],['Lloc','Al mig del passeig']],img:'Monument sencer, amb la figura femenina i la barca',p:[
+'Al bell mig del passeig que porta al Santuari s\'alça aquest monument, inaugurat el 1948. Està dedicat a un sabadellenc il·lustre: el doctor Sardà i Salvany (Sabadell 1844 – 1916).',
+'Va ser sacerdot i escriptor apologeta. Va promoure l\'Acadèmia Catòlica, de la qual va ser el primer consiliari, i va escriure una gran quantitat de textos catequètics en defensa de la fe catòlica, en uns anys en què l\'Església era bandejada i perseguida pels governs espanyols.',
+'A la peanya, en una de les cares, hi ha el seu bust. A les altres tres, la seva obra, resumida en tres paraules llatines: Fides, Charitas i Lux. Tota la part escultòrica és obra d\'en Camil Fàbregas.'],sub:['3.1','3.2','3.3','3.4']},
+{c:'3.1',t:'Sancta Mater Ecclesia',img:'Figura femenina amb el vaixell i les claus',p:[
+'Mira la figura de dalt: una dona amb un vaixell de vela i dues claus. Molta gent pensa que és la Mare de Déu, però no ho és.',
+'És una al·legoria de l\'Església. Com un vaixell que navega pel mar de la vida, ens porta a bon port, que és el Regne del cel. I en té les claus, que són els ensenyaments de Jesús que ella transmet al món.',
+'Per això, a les tres cares de la peanya, hi pots llegir: SANCTA, MATER, ECCLESIA. Santa Mare Església.']},
+{c:'3.2',t:'Fides, la fe',img:'Relleu de la Fe a la peanya',p:[
+'La primera cara parla de la fe. El doctor Sardà va promoure la pregària i la devoció a Maria, sobretot a la Mare de Déu de la Salut.',
+'El 1882, per celebrar per primera vegada la missa del dilluns de l\'Aplec, va sortir de Sabadell a les sis del matí amb vuit-centes persones, moltes d\'elles joves de l\'Acadèmia Catòlica.',
+'Dos anys abans, el 1880, havia col·laborat amb el canonge Jaume Collell i mossèn Cinto Verdaguer en les festes del mil·lenari de la troballa de la Mare de Déu de Montserrat. Van renovar la devoció dels catalans a la Moreneta i van tornar a animar els pelegrinatges, després d\'un període, entre 1808 i 1844, ple de persecucions contra la religió.']},
+{c:'3.3',t:'Charitas, la caritat',img:'Relleu de la Caritat a la peanya',p:[
+'La segona cara recorda la seva caritat envers la gent gran i pobra.',
+'El doctor Sardà va donar la seva casa pairal a les Germanetes dels Avis Desemparats, al carrer de Sant Joan de Sabadell.']},
+{c:'3.4',t:'Lux, la llum',img:'Relleu de la Llum a la peanya',p:[
+'La tercera cara parla de la llum espiritual que va escampar amb els seus escrits doctrinals.',
+'També va participar en el foment de la Renaixença catalana, el moviment que va recuperar la llengua i la cultura del país al segle XIX.']},
+
+{c:'4',tag:'Estació 04 · Orígens',t:'L\'ermita de Sant Iscle',f:[['Devoció','Segles IX–X a Catalunya'],['Festa','17 de novembre'],['Primer document','1069']],img:'Lloc de l\'antiga ermita / imatge de sant Iscle',p:[
+'Abans que la Mare de Déu de la Salut, en aquest lloc s\'hi venerava sant Iscle, Acisclo en castellà. És la devoció més antiga de la carena.',
+'Sant Iscle va morir màrtir a Còrdova, de la qual és patró, en les persecucions de Dioclecià de l\'any 303. Probablement la seva devoció la van portar a Catalunya cristians del sud de la península que fugien de la invasió sarraïna del 711.',
+'A Catalunya es va estendre sobretot entre els segles IX i X. Ho sabem perquè les prop de cinquanta esglésies antigues que li són dedicades són totes a la Catalunya Vella. Molt a prop en tens exemples: Sant Iscle de les Feixes, a Cerdanyola, on encara se celebra un aplec al novembre; Castellar, on hi havia l\'església al lloc de l\'actual campanar; i l\'interior del monestir de Montserrat.',
+'El document més antic que esmenta aquesta ermita és de l\'any 1069, segons el doctor Anton Vergés, de Castellar del Vallès.'],sub:['4.1','4.2']},
+{c:'4.1',t:'Per què hi ha tan pocs documents?',img:'Mapa: la frontera amb al-Àndalus al segle X',p:[
+'Recordem que l\'any 985, en temps del comte Borrell II de Barcelona, Catalunya va patir una ràtzia d\'Almansor, el cabdill dels sarraïns de Còrdova. El 6 de juliol van entrar a Barcelona i ho van destrossar tot: van matar o van fer captius els seus habitants.',
+'Per això avui és tan difícil trobar documentació anterior a l\'any 985.',
+'La reconquesta va ser lenta: Girona i la Seu d\'Urgell es van recuperar el 785; Barcelona, el 801; però Tarragona no fins al 1117-1129, Tortosa el 1148 i Lleida el 1149.']},
+{c:'4.2',t:'L\'ermità i la petita imatge',img:'Font de can Canyomeres',p:[
+'L\'ermità que tenia cura d\'aquesta ermita, i que també atenia els malalts, va ser qui va trobar una petita imatge de Maria. Amb aquella troballa va començar la seva veneració.',
+'Dins del temple, a la primera escena pintada de la nau, coneixeràs aquesta història amb més detall.']},
+
+{c:'5',tag:'Estació 05 · Neoromànic · 1882',t:'La façana del Santuari',f:[['Inauguració','23 d\'abril de 1882'],['Estil','Neoromànic; campanar modernista'],['Incendi','1936']],img:'Façana principal amb el campanar',p:[
+'Quan Sabadell va créixer, l\'antiga ermita es va fer petita. Les autoritats van decidir construir un temple més ampli per venerar santa Maria, i es va inaugurar el 23 d\'abril de 1882.',
+'Tant l\'edifici com tot el que conté és ple de símbols. És l\'única manera de representar amb formes materials allò que pertany a l\'àmbit espiritual. Els qui el van construir i decorar van intentar reflectir realitats espirituals amb mitjans materials.',
+'L\'estil és neoromànic: segueix les pautes de l\'art romànic. Fixa\'t en la franja d\'arcuacions que corre per les parets exteriors arran de teulada, i en els arcs de mig punt de finestrals i portes, que tornaràs a trobar a dins, al transsepte.',
+'El campanar, en canvi, es va aixecar vint-i-cinc anys més tard, i ja en estil modernista.'],sub:['5.1']},
+{c:'5.1',t:'El timpà de l\'Anunciació',f:[['Tècnica','Mosaic']],img:'Timpà de la porta principal',p:[
+'Alça la mirada cap al timpà de l\'entrada principal. Hi veuràs l\'Anunciació, feta en mosaic.',
+'És l\'única peça que es va salvar de l\'incendi que va patir el Santuari l\'any 1936.',
+'El text diu «Ave, gratia plena», les paraules de l\'àngel a Maria. I a sota: «Salus infirmorum, ora pro nobis», Salut dels malalts, pregueu per nosaltres. D\'aquí ve el nom de la Mare de Déu de la Salut.']},
+
+{c:'6',tag:'Estació 06 · Interior',t:'Entrem al temple',f:[['Pintor principal','Antoni Vila Arrufat (1894–1989)'],['Decoració','1945–1961']],img:'Vista general de la nau des de l\'entrada',p:[
+'Ja som a dins. Les pintures del presbiteri i de la nau van ser encarregades al pintor sabadellenc Antoni Vila Arrufat (Sabadell 1894 – Barcelona 1989).',
+'Després de l\'incendi de 1936, a la postguerra calgué restaurar tot l\'interior. En pocs anys, del 1945 al 1961, sota l\'impuls del capellà custodi mossèn Ernest Mateu i Vidal i amb un sol pintor, es va decorar tot de nou. Per això el conjunt és tan unitari, sense criteris afegits.',
+'Altres artistes que hi tenen obra:'],ul:['<b>Lluís Bru i Salelles</b> (Ondara 1868 – Barcelona 1952): el sostre de mosaic del baldaquí.','<b>Camil Fàbregas i Dalmau</b> (Moià 1906 – Sabadell 2003): quatre àngels a l\'espai del Santíssim.','<b>Enric Monjo i Garriga</b> (Vilassar de Mar 1896 – Barcelona 1976): a l\'espai del Santíssim.','<b>Manuel Martí i Cabrer</b> (Barcelona 1901 – 1951): la imatge actual de la Mare de Déu.','<b>Rafael Solanic i Ballús</b> (Barcelona 1895): els baixos relleus de l\'altar major, amb temes eucarístics: el sacrifici d\'Isaac, el mannà al desert, Abel i Caín, el somni d\'Elies, Abraham i els tres àngels a Mambré, i el sacrifici de Melquisedec.'],sub:['6.1','6.2']},
+{c:'6.1',t:'El cercle i els quatre evangelistes',img:'Pintura sobre l\'arc d\'una entrada, des de dins',p:[
+'Fixa\'t en les pintures que hi ha damunt dels arcs de les entrades, per la banda de dins.',
+'El cercle és símbol de la divinitat, perquè no té principi ni fi. A dins hi ha una creu inscrita: és el Déu que va patir el suplici de la creu, Jesús.',
+'Al voltant, els quatre evangelistes, que van escriure la seva vida i els seus ensenyaments, amb els seus símbols: l\'àngel per a Mateu, el lleó alat per a Marc, el bou per a Lluc i l\'àguila per a Joan.']},
+{c:'6.2',t:'Iuxta fontem fons salutis',img:'Inscripció de l\'arcada principal',p:[
+'A l\'arcada principal pots llegir aquesta frase llatina:'],q:'Iuxta fontem fons salutis, supra montem mons virtutis.',p2:['Vol dir: de les fonts, Font de salut; de les muntanyes, munt de virtut. Un joc de paraules que lliga la font on es va trobar la imatge i la muntanya on som amb la figura de Maria.']},
+
+{c:'7',tag:'Estació 07 · Pintura mural',t:'La nau: la història del Santuari',f:[['Autor','Antoni Vila Arrufat'],['Lloc','Murs de la nau']],img:'Les quatre escenes de la nau',p:[
+'La nau és el lloc dels fidels, i en els seus murs s\'hi explica la vida del poble cristià relacionada amb el Santuari, en quatre grans escenes.',
+'Mentre les mires, fixa\'t en un detall que es repeteix: en totes hi ha un ésser celestial que ajuda i impulsa a fer el bé.'],sub:['7.1','7.2','7.3','7.4']},
+{c:'7.1',t:'Primera escena: la troballa',f:[['Època','Cap al 1650']],img:'Primera escena de la nau',p:[
+'La llegenda diu: «A la serra de Sant Iscle, l\'ermitatge d\'antiga devoció, la Verge Maria es mostra Font de Salut». Ho fa perquè la gent, com els malalts acollits durant els brots de pesta tan freqüents en aquells anys, hi trobin consol i ajut.',
+'Aquesta escena explica com va néixer la devoció. Maria s\'hi va fer present d\'una manera ben senzilla, «com un vent suau», a través d\'una imatge petita i humil trobada cap al 1650 a prop de la font de can Canyomeres, per l\'ermità de Sant Iscle que cuidava els malalts.',
+'Era de tan poc valor que cap cronista de la ciutat no en va deixar constància. Però, com una petita llavor, la devoció va anar creixent fins a ser estimada per tota la comarca.',
+'Més endavant la imatge es va canviar per una de més gran, l\'anomenada «la vestida», i amb el nou Santuari per una altra de més esplèndida, obra dels germans Vallmitjana. Tot es va cremar l\'any 1936.']},
+{c:'7.2',t:'Segona escena: el vot de 1697',f:[['Any','1697']],img:'Segona escena: la processó',p:[
+'La llegenda diu: «L\'any 1697 la vila acompleix el designi de la Mare de Déu i la proclama i venera patrona de Sabadell».',
+'Les autoritats, veient com creixia la devoció, es van adaptar al voler del poble i van fer el vot de venir a honorar-la cada any el segon diumenge de maig.',
+'Busca els detalls de la processó: les autoritats amb els seus ventalls distintius, el poblet de Sabadell envoltat de muralles i la palanca per travessar el riu Ripoll, perquè encara no hi havia ni pont ni carretera.']},
+{c:'7.3',t:'Tercera escena: el Santuari nou',f:[['Any','1882']],img:'Tercera escena: l\'ermità i la ciutat industrial',p:[
+'La llegenda diu: «1882. Des del Santuari nou la Mare vetlla per la ciutat i s\'atreu l\'amor dels seus fills».',
+'És l\'època de la Renaixença, entre 1844 i 1890 aproximadament, de la qual ja t\'hem parlat al monument del doctor Sardà.',
+'Una curiositat: per pintar l\'ermità, Vila Arrufat va fer posar el seu propi pare, amb el seu gos.',
+'Al fons hi veuràs la ciutat moderna, plena de fàbriques amb xemeneies: el Sabadell tèxtil.']},
+{c:'7.4',t:'Quarta escena: la coronació',f:[['Any','1947']],img:'Quarta escena: la coronació canònica',p:[
+'La llegenda diu: «1947. En nom del sant Pare Pius XII, el bisbe ha coronat la imatge de la Mare de Déu de la Salut».',
+'Qui la va coronar va ser el bisbe de Barcelona, Gregori Modrego i Casaus. Hi van ser presents mossèn Gaietà Cicognani, nunci del papa Pius XII; Manuel Arce Ochotorena, cardenal de Tarragona; i Dom Aureli M. Escarré, abat de Montserrat.',
+'Busca mossèn Ernest Mateu: el pintor el va representar mirant l\'escena.']},
+
+{c:'8',tag:'Estació 08 · Vitralls',t:'Els vitralls i les pintures de la nau',f:[['Tècniques','Vitrall i pintura']],img:'Vitralls de la part alta de la nau',p:[
+'Aixeca la vista. A la part alta de la nau, vitralls i pintures dialoguen entre ells. Cada vitrall és una de les invocacions de Maria com a Reina, i a banda i banda hi ha pintats personatges de l\'Antic Testament, en parelles d\'home i dona.',
+'A les portes laterals, dos vitralls més: a l\'entrada de llevant, «Refugi dels pecadors»; a la de ponent, «Consoladora dels afligits».'],sub:['8.1','8.2']},
+{c:'8.1',t:'Maria, Reina',img:'Detall del vitrall de la Reina dels Profetes',p:['Recorre la nau i identifica cada vitrall, amb les figures pintades que l\'acompanyen:'],ul:['<b>Reina dels Apòstols</b>, amb sant Pere al centre. Pintures: Adam i Eva.','<b>Reina dels Àngels</b>. Pintures: Abraham i Sara.','<b>Reina dels Profetes</b>: darrere, Ezequiel i Isaïes; davant, Daniel amb capa vermella i Jeremies amb capa carbassa. Pintures: Jacob i Raquel.','<b>Reina dels Confessors</b>: sant Oleguer amb capa vermella, sant Nicolau amb capa verda, sant Domènec darrere al mig i sant Antoni a la dreta. Pintures: Moisès i David.','<b>Reina de les Verges</b>. Pintures: Judit i Ester.','<b>Reina dels Màrtirs</b>: sant Feliu i sant Sebastià; darrere, sant Iscle i santa Victòria. Pintures: Joaquim i Anna.']},
+{c:'8.2',t:'El vitrall del cor',img:'Vitrall damunt del cor',p:[
+'Gira\'t cap al fons del temple. Damunt del cor hi ha el gran vitrall que resumeix tot el que hem vist:'],q:'Maria mare, consoladora dels malalts i afligits, auxili dels cristians.'},
+
+{c:'9',tag:'Estació 09 · Presbiteri',t:'La Santíssima Trinitat',f:[['Lloc','Sostre del presbiteri'],['Autor','Antoni Vila Arrufat']],img:'Sostre del presbiteri amb la Trinitat',p:[
+'Ara mira el sostre del presbiteri. A dalt de tot hi ha la Santíssima Trinitat, revelada per Jesucrist. No en podem conèixer l\'essència, però sí la seva providència.',
+'Recorda que en el romànic, a dalt de tot s\'hi pintava el Pantocràtor, i després, per ordre de dignitat, els àngels i els sants. És una manera de decorar que es va fixar a finals del segle IX a l\'imperi bizantí.',
+'Déu és esperit, i no el podem representar amb formes materials si no és a través de símbols. Per això el Pare apareix com una persona molt gran; l\'Esperit Sant, com un colom que baixa del cel, com en el baptisme de Jesús; i Jesús, en forma humana amb la seva creu.',
+'Sant Basili de Cesarea, al segle IV, ho va dir així: les realitats divines desborden les possibilitats del nostre pensament i del nostre llenguatge. Comprendre Déu ultrapassa qualsevol natura racional creada. Per això a Déu l\'atenyem per la fe, i no per cap raonament.',
+'El que en sabem és pel que ens ha manifestat Jesús als evangelis. I si l\'ésser humà és capaç d\'estimar, és lògic pensar que Déu, el seu creador, té aquesta qualitat en grau suprem: l\'Amor.']},
+
+{c:'10',tag:'Estació 10 · Cambril',t:'La Mare de Déu de la Salut',f:[['Escultor','Manuel Martí i Cabrer'],['Tipus','Maternitat'],['Coronació','1947']],img:'La imatge de la Mare de Déu de la Salut al cambril',p:[
+'A sota, al cambril, hi ha la imatge de la Mare de Déu de la Salut, representada com una maternitat: la mare amb l\'infant. Mare i fill expressen molta dolcesa.',
+'Maria, per ser la mare del Crist, també és mare espiritual de tots els qui intentem acollir els seus ensenyaments. Una mare no estima només el seu fill, sinó també la seva obra, i l\'amor d\'una mare no té caducitat. Per això la invoquem com a Mare de l\'Església.',
+'Com la lluna reflecteix la llum del sol, Maria reflecteix amb tota netedat l\'amor del Déu vivent. És un símbol intemporal i universal: tothom ha tingut una mare i sap reconèixer-hi la bondat i l\'estimació.',
+'Els evangelis ens la mostren pura, «beneïda entre totes les dones»; plena de gràcia; lloança viva de Déu en el Magníficat; acollidora del seu voler quan diu a l\'àngel «que es faci en mi segons la teva paraula»; servicial quan va a ajudar la seva cosina; sofrent al peu de la creu; i intercessora a les noces de Canà.',
+'Per això venim aquí: per demanar-li la seva ajuda.']},
+
+{c:'11',tag:'Estació 11 · Pintura mural',t:'Quatre escenes de Maria',f:[['Autor','Antoni Vila Arrufat']],img:'Les quatre escenes marianes del presbiteri',p:[
+'Al voltant del cambril, Maria es representa en quatre escenes:'],ul:['<b>L\'Anunciació</b>: l\'àngel Gabriel li anuncia que serà la mare del Crist.','<b>La Pentecosta</b>: és present quan l\'Esperit Sant irromp sobre els apòstols reunits per pregar.','<b>L\'Assumpció</b>: enduta al cel, des d\'on vetlla per tots nosaltres.','<b>Les noces de Canà</b>: ens la recorda com a intercessora.']},
+
+{c:'12',tag:'Estació 12 · Pintura mural',t:'Els sants de Sabadell',f:[['Autor','Antoni Vila Arrufat'],['Sants','11 figures']],img:'Galeria de sants del presbiteri',p:[
+'Segueix ara una sèrie de sants. Tots tenen alguna vinculació amb la ciutat de Sabadell: perquè hi van predicar, perquè en són patrons d\'algun barri o gremi, o perquè hi tenen comunitats.',
+'Introdueix el número de cada sant per conèixer la seva història.'],sub:['12.1','12.2','12.3','12.4','12.5','12.6','12.7','12.8','12.9','12.10','12.11']},
+{c:'12.1',t:'Sant Josep Oriol',f:[['Vida','Barcelona, 1650–1702']],img:'Sant Josep Oriol amb el pa i la gerra',p:[
+'Barceloní, patró dels sacerdots parroquials catalans, miracler i penitent.',
+'Durant els últims vint-i-cinc anys de la seva vida va dejunar a pa i aigua. Per això el veus representat amb un pa i una gerra d\'aigua.',
+'Aconsellava a la gent que tingués fe en la Santíssima Trinitat i en Maria.']},
+{c:'12.2',t:'Sant Feliu',img:'Sant Feliu',p:[
+'Diaca, de suposat origen africà, va ser un dels primers missioners que van difondre la fe cristiana pel nostre país. Va morir màrtir a Girona.',
+'És el patró de molts pobles del Vallès.']},
+{c:'12.3',t:'Sant Antoni Maria Claret',f:[['Vida','Sallent 1807 – Fontfreda 1870']],img:'Sant Antoni Maria Claret',p:[
+'Missioner i fundador, va néixer a Sallent el 24 de desembre de 1807 i va morir exiliat a Fontfreda, un monestir cistercenc a prop de Narbona, el 24 d\'octubre de 1870.',
+'Va fundar diversos instituts religiosos, com els Missioners de l\'Immaculat Cor de Maria, i en va propagar la devoció. Ell va ser qui va fer plantar la creu del Matagalls.',
+'Va missionar per tots els pobles de Catalunya, Sabadell inclòs, sempre a peu. Nomenat bisbe, va anar a Cuba, i finalment va ser confessor de la reina Isabel II, cosa que va aprofitar per predicar arreu on anava la reina.',
+'Sabia que la paraula dita s\'oblida, i per això va fer editar fulletons, opuscles i llibrets: entre 1848 i 1866 en va repartir més de cinc milions. Fins i tot va fundar una editorial.',
+'A Cuba, on el 1855 hi havia uns 370.000 esclaus, va veure el mal procedir dels governants espanyols i, tot i evitar la política als sermons, va anunciar la guerra que portaria a la independència de l\'illa.']},
+{c:'12.4',t:'Santa Teresa de Jesús',f:[['Vida','1515–1582']],img:'Santa Teresa amb la creu',p:[
+'Mística i mestra de la pregària, fundadora de les Carmelites Descalces. Als tretze anys va perdre la seva mare i va decidir fer-se monja.',
+'Fixa\'t que no porta cap llibre a les mans, sinó una creu, tot i ser una gran escriptora. Cap al final de la seva vida deia:'],q:'No fan falta els llibres: meditem la Passió de Crist.'},
+{c:'12.5',t:'Sant Iscle i santa Victòria',f:[['Martiri','Còrdova, cap al 303']],img:'Sant Iscle amb la rosa',p:[
+'Sant Iscle i la seva suposada germana Victòria van patir martiri a Còrdova cap a l\'any 303.',
+'Sant Iscle sosté una rosa: cada gota de sang es transfigura en una rosa mística vermella, signe de l\'amor diví que s\'ofereix a Déu, com la copa de la sang de Crist.',
+'Tots dos porten la palma del martiri.']},
+{c:'12.6',t:'Sant Jordi',f:[['Patró','Catalunya, des de 1667']],img:'Sant Jordi',p:[
+'Màrtir cristià d\'Orient. No en tenim documents, com passa amb tantes víctimes de persecucions: els opressors sempre intenten esborrar el rastre de la seva maldat. Es creu que va morir a Lidda, o potser a Capadòcia, al segle IV, i des d\'aleshores és venerat.',
+'Més tard se n\'escrigué la llegenda del cavaller que mata un drac per alliberar una princesa.',
+'És patró de Gènova, Anglaterra, Grècia, Portugal, Lituània i Geòrgia, entre d\'altres. El 1667 el papa Climent IX va aprovar que la seva diada fos festa a tot Catalunya, com a patró.']},
+{c:'12.7',t:'Sant Sebastià',f:[['Martiri','Roma, cap al 303']],img:'Sant Sebastià',p:[
+'Màrtir romà, mort probablement cap al 303; es creu que va morir assagetat. Ja apareix en un calendari romà de l\'any 354.',
+'Va ser enterrat a les catacumbes que porten el seu nom, on sant Josep de Calassanç anava sovint a pregar.',
+'Té moltes esglésies a Catalunya i se l\'invoca, juntament amb sant Roc, contra la pesta. És patró del Gremi de Fabricants de teixits de Sabadell, que fins fa pocs anys tenia una gran importància a la ciutat. Al seu costat hi ha santa Victòria.']},
+{c:'12.8',t:'Santa Eulàlia',f:[['Festa','12 de febrer']],img:'Santa Eulàlia amb les roses',p:[
+'Patrona del bisbat de Barcelona, del qual Sabadell va formar part durant molts anys. Va morir als primers anys del segle IV i està enterrada a la cripta de la catedral de Barcelona.',
+'No l\'has de confondre amb santa Eulàlia de Mèrida.',
+'Als peus hi té roses de color rosa, símbol de la seva joventut. Va ser martiritzada en una creu en forma d\'aspa.']},
+{c:'12.9',t:'Sant Francesc d\'Assís',f:[['Vida','1182–1226']],img:'Sant Francesc amb flors boscanes',p:[
+'Diaca, el 1224 va rebre els estigmes de Crist. Va ser el primer a representar el pessebre, en una cova de Greccio. És el sant de la pobresa i l\'autor del Càntic al germà sol i a la germana aigua, i va inspirar una pregària per la pau.',
+'Va proposar un tracte de pau amb els qui governaven Palestina, en lloc de la violència de les croades, però no el van escoltar.',
+'Fixa\'t en les flors boscanes de la pintura. Els franciscans tenen una escola a Sabadell.']},
+{c:'12.10',t:'Sant Vicenç',f:[['Martiri','València, cap al 304']],img:'Sant Vicenç',p:[
+'Diaca del bisbe Valeri de Saragossa, va ser empresonat i portat a València, on va morir màrtir cap a l\'any 304, en la persecució de Dioclecià.',
+'És el patró de la parròquia de la Creu Alta.',
+'L\'any 855 uns monjos del monestir de Castres, al Llenguadoc, se\'n van endur el cos. A Saragossa el van retenir fins al 863, i finalment va arribar a Castres, a Occitània.']},
+{c:'12.11',t:'Sant Josep de Calassanç',f:[['Vida','Peralta de la Sal 1556 – Roma 1648'],['Festa','25 d\'agost']],img:'Sant Josep de Calassanç',p:[
+'Signava «Giuseppe de la Mare de Déu, primer dit Calasanz». Va ser, sobretot, un home de pau.',
+'El 1590 el van cridar a Barcelona per pacificar els dos bàndols en què estava dividida la ciutat. Va entrar pel portal de Sant Antoni, va pregar en una església que avui regenten els escolapis i, parlant amb uns i altres, va aconseguir la pau, fins al punt que les dues famílies van acabar emparentades per un casament. També el van cridar a posar pau al monestir de Montserrat.',
+'Per fugir dels honors, el 1592 se\'n va anar a Roma, pobre i desconegut. Allà va veure com els nens dels barris pobres es barallaven sense que ningú els instruís. Convençut que l\'educació és imprescindible per sortir de la misèria moral i econòmica, va fundar els Escolapis, amb el lema «pietat i lletres», i va iniciar l\'ensenyament per als nens abandonats.',
+'Va ser gran devot de Maria: a l\'escut dels escolapis hi ha les seves inicials gregues, ΜΡ ΘΥ, Mare de Déu. I va ser amic de Galileu, el savi perseguit, i va enviar escolapis joves a aprendre\'n.',
+'Gent envejosa va intentar destruir les seves escoles durant una vintena d\'anys. Ho va suportar amb una paciència immensa, repetint les paraules de Job: «deixem fer a Déu».']},
+
+{c:'13',tag:'Estació 13 · Escala de llevant',t:'La troballa i la vitrina',f:[['Lloc','Escala de llevant']],img:'Vitrall de la troballa i vitrina d\'objectes',p:[
+'Puja per l\'escala de llevant. Hi trobaràs un vitrall que representa la troballa de la imatge.',
+'Al davant, una vitrina amb objectes relacionats amb la devoció a Maria en aquest Santuari: estampes, medalles i llibres antics, exvots, presentalles d\'agraïment i, fins i tot, les primeres sabatetes d\'un infant.',
+'També hi ha un petit historial de la devoció a sant Iscle i fotografies antigues del Santuari i dels actes que s\'hi han celebrat.']},
+
+{c:'14',tag:'Estació 14 · Espai del Santíssim',t:'El rosetó dels set goigs',f:[['Lloc','Capella del Santíssim'],['Escultors','Camil Fàbregas, Enric Monjo']],img:'Rosetó dels set goigs del Roser',p:[
+'A dalt de l\'escala hi ha l\'espai del Santíssim, el lloc més recollit per pregar. Hi trobaràs també els àngels de Camil Fàbregas i l\'obra d\'Enric Monjo.',
+'El rosetó representa en vitralls els set goigs del Roser:'],ul:['L\'Anunciació a Maria','El naixement de Jesús','L\'adoració dels Mags','La Resurrecció de Jesús','L\'Ascensió de Jesús','La Pentecosta','La Coronació de Maria Reina, l\'única escena que no apareix als evangelis, sinó als apòcrifs'],p2:['Els vitralls dels altres finestrals mostren algunes de les lletanies lauretanes.']},
+
+{c:'15',tag:'Estació 15 · Escala de ponent',t:'El Santcrist agonitzant',f:[['Procedència','Convent de les Josefines'],['Al Santuari','Des de 1996']],img:'Santcrist agonitzant i detall del cartell',p:[
+'Baixant per l\'escala de ponent trobaràs aquest Santcrist agonitzant. Es va salvar de les destrosses de la guerra del 1936 perquè el van amagar.',
+'Era venerat al convent de les Josefines, i quan elles van deixar la ciutat, el 1996, el van cedir al Santuari.',
+'Mira el cartell de dalt de la creu: hi ha escrit en hebreu, grec i llatí el text de la condemna. El llatí està escrit de dreta a esquerra, sense separar les paraules, com es feia fa dos mil anys, i amb lletres invertides. Normalment aquest text es resumeix en quatre lletres: INRI, Jesús de Natzaret, rei dels jueus.']},
+
+{c:'16',tag:'Estació 16 · Memòria',t:'El vot del còlera',f:[['Any','1854']],img:'Placa i vitrall del vot del còlera',p:[
+'Aquí trobaràs el record d\'un vot. L\'any 1854 una epidèmia de còlera va colpejar la ciutat, i els veïns del capdavall de la Rambla de Sabadell en van quedar lliures.',
+'En agraïment, van oferir un vot a la Mare de Déu de la Salut. Una placa i un vitrall ho recorden.']},
+
+{c:'17',tag:'Estació 17 · Pintura',t:'Sant Domènec de Guzmán',f:[['Autor','Antoni Estruch i Bros (Sabadell 1872 – Buenos Aires 1957)'],['Lloc','Entrada de ponent']],img:'Quadre de sant Domènec',p:[
+'A l\'entrada de ponent hi ha aquest quadre de sant Domènec de Guzmán amb els seus atributs.',
+'El rosari, la gran pregària mariana que va difondre. Un gos, guardià de la fe catòlica. I un ciri encès, que significa la llum de la seva predicació enmig de les heretgies que s\'escampaven.',
+'És obra del pintor sabadellenc Antoni Estruch i Bros.']},
+
+{c:'18',tag:'Final',t:'Gràcies per la visita',f:[['Visites guiades','Servei d\'atenció del Santuari'],['Telèfon','93 725 13 82']],img:'Vista del Santuari en sortir',p:[
+'Aquí acaba la visita. Et donem les gràcies per la teva atenció.',
+'Si vols saber-ne més, pots demanar una visita guiada més àmplia i personalitzada al servei d\'atenció del Santuari, al telèfon 93 725 13 82.',
+'Abans de marxar, torna a mirar el paisatge des de la carena. Ara saps que aquí hi van viure ibers i romans, que un ermità hi va trobar una petita imatge i que, des d\'aleshores, Sabadell hi puja a demanar salut.']}
+];
+const by={};S.forEach(s=>by[s.c]=s);
+let AUD={};
+const parent=c=>c.includes('.')?c.split('.')[0]:null;
+const app=document.getElementById('app'),back=document.getElementById('back');
+const id=c=>'obra-'+c.replace('.','-');
+const pad=c=>c.includes('.')?c:c.padStart(2,'0');
+let fs=17;try{fs=+localStorage.getItem('fs')||17}catch(e){}
+document.documentElement.style.setProperty('--fs',fs+'px');
+
+const scene=`<svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-label="Il·lustració del Santuari a la carena">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2b6b"/><stop offset="1" stop-color="#3d58b8"/></linearGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3efe6"/><stop offset="1" stop-color="#d9d2c3"/></linearGradient></defs>
+<rect width="1200" height="300" fill="url(#sky)"/>
+<path d="M0 205 L90 150 L140 175 L190 120 L230 160 L260 130 L330 190 L420 170 L520 200 L1200 190 L1200 300 L0 300Z" fill="#5b72c9" opacity=".55"/>
+<path d="M0 240 Q300 200 600 214 T1200 232 L1200 300 L0 300Z" fill="#2a3c86"/>
+<g transform="translate(560 0)">
+<rect x="0" y="120" width="230" height="100" fill="url(#wall)"/>
+<path d="M-10 122 L115 60 L240 122Z" fill="#a3203a"/>
+<g fill="none" stroke="#b9ae98" stroke-width="2">${Array.from({length:11},(_,i)=>`<path d="M${6+i*20} 132 a10 10 0 0 1 20 0"/>`).join('')}</g>
+<circle cx="115" cy="100" r="14" fill="#233a8f" stroke="#c9a640" stroke-width="3"/>
+<path d="M82 220 V168 a33 33 0 0 1 66 0 V220Z" fill="#3a2a22"/>
+<path d="M82 168 a33 33 0 0 1 66 0Z" fill="#4c6cd6"/>
+<path d="M100 166 a15 15 0 0 1 30 0Z" fill="#c9a640" opacity=".8"/>
+<path d="M30 190 v-26 a10 10 0 0 1 20 0 v26Z M180 190 v-26 a10 10 0 0 1 20 0 v26Z" fill="#233a8f"/>
+<rect x="250" y="70" width="44" height="150" fill="url(#wall)"/>
+<path d="M244 72 L272 22 L300 72Z" fill="#a3203a"/>
+<path d="M262 100 v-14 a10 10 0 0 1 20 0 v14Z" fill="#233a8f"/>
+<path d="M262 140 v-14 a10 10 0 0 1 20 0 v14Z" fill="#233a8f"/>
+<rect x="-14" y="218" width="320" height="6" fill="#1a2b6b" opacity=".5"/>
+</g>
+<g fill="#1d2d6e">${[90,150,980,1040,1110].map((x,i)=>`<path d="M${x} 250 l14 -${50+i*6} l14 ${50+i*6}Z"/>`).join('')}</g>
+</svg>`;
+
+function index(){
+  back.hidden=true;document.title='Audioguia Santuari de la Salut';
+  const top=S.filter(s=>!parent(s.c));
+  app.innerHTML=`<div class="scene">${scene}</div><main class="wrap" style="padding-top:28px">
+  <h1>Índex de la visita</h1>
+  <p class="lede">Escriu el número que trobaràs al costat de cada punt, o tria\'l de la llista. Recorregut d\'uns 60 minuts per l\'exterior i l\'interior del Santuari.</p>
+  ${goForm()}
+  <ol class="idx">${top.map(s=>`<li class="st"><a href="#${id(s.c)}"><span class="num">${pad(s.c)}</span><span><span class="tag">${s.tag}</span><h2>${s.t}</h2></span><span class="thumb" aria-hidden="true"></span></a>
+  ${s.sub?`<ul class="subs">${s.sub.map(c=>`<li><a href="#${id(c)}"><b>${c}</b>${by[c].t}</a></li>`).join('')}</ul>`:''}</li>`).join('')}</ol>
+  ${Object.keys(AUD).length?`<div class="dl"><p id="dlmsg">Hi ha poca cobertura dins del Santuari? Desa els àudios al mòbil abans de començar (${Math.round(Object.values(AUD).reduce((a,v)=>a+v.dur,0)/60)} minuts).</p><button id="dlgo">Desa els àudios</button></div>`:''}
+  <p class="note">Primer esborrany a partir dels apunts «Peregrinant al Santuari de la Mare de Déu de la Salut de Sabadell». Imatges pendents. Les explicacions es poden escoltar amb la veu del dispositiu.</p></main>`;
+  bindGo();
+  const dg=document.getElementById('dlgo');if(dg)dg.onclick=()=>aud.saveAll(dg);
+}
+function goForm(){return `<form class="go" id="go"><label for="gonum" class="sr" style="position:absolute;left:-9999px">Número de l\'obra</label><input id="gonum" inputmode="decimal" placeholder="Número, p. ex. 7 o 7.2" autocomplete="off"><button>Ves-hi</button></form><div class="msg" id="gomsg" role="status"></div>`}
+function bindGo(){
+  const f=document.getElementById('go');if(!f)return;
+  f.addEventListener('submit',e=>{e.preventDefault();
+    let v=document.getElementById('gonum').value.trim().replace(',','.').replace(/^0+(?=\d)/,'');
+    if(!by[v]&&/^\d{2,4}$/.test(v)){const m=S.find(s=>s.c.includes('.')&&s.c.replace('.','')===v);if(m)v=m.c}
+    if(by[v])location.hash=id(v);else document.getElementById('gomsg').textContent='No hi ha cap punt amb el número «'+v+'».';
+  });
+}
+function stop(c){
+  const s=by[c],i=S.indexOf(s),pv=S[i-1],nx=S[i+1],par=parent(c);
+  back.hidden=false;document.title=c+'. '+s.t+' · Santuari de la Salut';
+  const tag=s.tag||(by[par].tag+' · '+by[par].t);
+  const [a,b]=c.includes('.')?[c.split('.')[0]+'.',c.split('.')[1]]:['',pad(c)];
+  const para=arr=>(arr||[]).map(t=>`<p>${t}</p>`).join('');
+  const kids=s.sub||(par?by[par].sub.filter(k=>k!==c):null);
+  app.innerHTML=`<main class="wrap stop">
+  <div class="head"><div><div class="big">${a?`<span>${a}</span>`:''}${b}</div><span class="tag" style="margin-top:14px">${tag}</span><h1>${s.t}</h1>
+  ${s.f?`<dl class="fitxa">${s.f.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`:''}</div>
+  <div><div class="ph"><p><strong>Foto pendent</strong>${s.img}</p></div>${AUD[c]?`<button class="audio" id="audgo"><i aria-hidden="true">▶</i><span>Escolta l'àudio<small>Durada ${mmss(AUD[c].dur)} · ${S.indexOf(s)+1} de ${S.length}</small></span></button>`:''}<button class="audio" id="ttsgo" data-tts-skip ${AUD[c]?'hidden':''}><i aria-hidden="true">▶</i><span>Escolta l'explicació<small id="ttsinfo">Lectura en veu alta · ${S.indexOf(s)+1} de ${S.length}</small></span></button></div></div>
+  <div class="tools"><button id="am" aria-label="Lletra més petita">A−</button><button id="ap" aria-label="Lletra més gran">A+</button><small>Català · Castellano i English, properament</small></div>
+  <div class="txt">${para(s.p)}${s.ul?`<ul>${s.ul.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}${s.q?`<blockquote>«${s.q}»</blockquote>`:''}${para(s.p2)}</div>
+  ${kids&&kids.length?`<section class="here"><h3>${s.sub?'En aquest espai':'També en aquest espai'}</h3><ul>${kids.map(k=>`<li><a href="#${id(k)}"><b>${k}</b>${by[k].t}</a></li>`).join('')}</ul></section>`:''}
+  <nav class="pn">${pv?`<a href="#${id(pv.c)}"><small>← Anterior</small>${pv.c}. ${pv.t}</a>`:''}${nx?`<a class="nx" href="#${id(nx.c)}"><small>Següent →</small>${nx.c}. ${nx.t}</a>`:''}</nav>
+  ${goForm()}</main>`;
+  const set=d=>{fs=Math.min(23,Math.max(15,fs+d));document.documentElement.style.setProperty('--fs',fs+'px');try{localStorage.setItem('fs',fs)}catch(e){}};
+  document.getElementById('am').onclick=()=>set(-2);document.getElementById('ap').onclick=()=>set(2);
+  bindGo();window.scrollTo(0,0);
+  const ag=document.getElementById('audgo');if(ag)ag.onclick=()=>aud.play(c);
+  const go=document.getElementById('ttsgo');
+  if(!tts.ok){go.disabled=true;document.getElementById('ttsinfo').textContent='Aquest navegador no pot llegir en veu alta';}
+  else go.onclick=()=>tts.start();
+}
+
+/* Text a veu, seguint el model de Breviarium (TextToSpeechService + speechText):
+   veu del dispositiu, text en trossos curts, ressaltat del que es llegeix,
+   reproductor amb anterior/següent, velocitat, to i veu, i sessions per ignorar lectures velles. */
+const tts=(()=>{
+  // App Android/iOS: motor de veu del sistema (com Breviarium i ePrex). Navegador: speechSynthesis.
+  const N=window.NativeTTS||null;
+  const web='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+  const ok=!!N||web;
+  const synth=web?window.speechSynthesis:null;
+  const cancel=()=>{if(N)N.stop();else if(synth)synth.cancel()};
+  const RATES=[0.8,1,1.2,1.5,2],MAX=160,HL='tts-reading',useHL=typeof CSS!=='undefined'&&'highlights' in CSS;
+  const $=x=>document.getElementById(x);
+  let cfg={rate:1,pitch:1,voice:''};try{Object.assign(cfg,JSON.parse(localStorage.getItem('tts')||'{}'))}catch(e){}
+  const save=()=>{try{localStorage.setItem('tts',JSON.stringify(cfg))}catch(e){}};
+  let state='idle',chunks=[],idx=0,session=0,lit=null,voices=[];
+
+  const clean=t=>t.replace(/[«»"*†]/g,' ').replace(/\bmn\./g,'mossèn').replace(/\bst\.\s/g,'sant ').replace(/\s+/g,' ').trim();
+  const words=t=>/[\p{L}\p{N}]/u.test(t);
+  function pieces(raw){
+    const out=[];let st=0;
+    const push=e=>{const t=clean(raw.slice(st,e));if(words(t))out.push({start:st,end:e,text:t})};
+    for(const m of raw.matchAll(/\n+|(?<=[.!?;:¿¡»])\s+/g)){push(m.index);st=m.index+m[0].length}
+    push(raw.length);
+    const mg=[];
+    for(const p of out){const l=mg[mg.length-1];if(l&&l.text.length+p.text.length+1<=MAX)mg[mg.length-1]={start:l.start,end:p.end,text:l.text+' '+p.text};else mg.push(p)}
+    return mg.flatMap(p=>p.text.length<=MAX?[p]:long(raw,p));
+  }
+  function long(raw,p){
+    const r=[];let s=p.start,e=p.start;
+    for(const w of raw.slice(p.start,p.end).matchAll(/\S+/g)){const we=p.start+w.index+w[0].length;if(e>s&&clean(raw.slice(s,we)).length>MAX){r.push({start:s,end:e,text:clean(raw.slice(s,e))});s=p.start+w.index}e=we}
+    if(e>s)r.push({start:s,end:e,text:clean(raw.slice(s,e))});return r.filter(x=>words(x.text));
+  }
+  function collect(){
+    const main=document.querySelector('main.stop');if(!main)return[];
+    const blocks=[main.querySelector('h1'),...main.querySelectorAll('.txt p,.txt li,.txt blockquote')].filter(Boolean);
+    const res=[];
+    for(const b of blocks){
+      const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT);let raw='',seg=[];
+      for(let n=w.nextNode();n;n=w.nextNode()){seg.push({node:n,start:raw.length});raw+=n.textContent}
+      const at=(o,end)=>{let s=seg[0];for(const x of seg){if(end?x.start<o:x.start<=o)s=x}return{node:s.node,off:Math.min(o-s.start,s.node.length)}};
+      for(const p of pieces(raw)){
+        let a=p.start,z=p.end;while(a<z&&/\s/.test(raw[a]))a++;while(z>a&&/\s/.test(raw[z-1]))z--;
+        const r=document.createRange(),f=at(a,false),t=at(z,true);r.setStart(f.node,f.off);r.setEnd(t.node,t.off);
+        res.push({el:b,range:r,text:p.text,sec:b.tagName==='H1'?'Títol':(document.querySelector('main.stop h1')?.textContent||'')});
+      }
+    }
+    return res;
+  }
+  function highlight(c){
+    if(lit===c)return;
+    if(useHL)CSS.highlights.delete(HL);
+    lit?.el.classList.remove(HL);lit=c;if(!c)return;
+    if(useHL)CSS.highlights.set(HL,new Highlight(c.range));else c.el.classList.add(HL);
+    const rc=(useHL?c.range:c.el).getBoundingClientRect(),top=64,bot=innerHeight-110;
+    if(rc.top<top||rc.bottom>bot)scrollBy({top:rc.top-top-(bot-top)/4,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  }
+  const LANG={ca:'Català',es:'Castellà'},COUNTRY={ES:'Espanya',AD:'Andorra',MX:'Mèxic',US:'EUA',AR:'Argentina',CO:'Colòmbia'};
+  // Al motor de Google cada veu té una versió "-network" (en línia, més natural) i una "-local" (sense internet)
+  const online=v=>v.localService===false||/-network$|natural|online|neural/i.test(v.voiceURI+' '+v.name);
+  const base=v=>(v.voiceURI||'').replace(/-(network|local)$/,'');
+  async function loadVoices(){
+    if(!ok)return;
+    const all=N?await N.voices():synth.getVoices();
+    const ofLang=l=>all.filter(v=>v.lang?.toLowerCase().startsWith(l));
+    const rank=l=>l.sort((a,b)=>online(b)-online(a)||base(a).localeCompare(base(b)));
+    const ca=rank(ofLang('ca')),es=rank(ofLang('es').filter(v=>/-ES$/i.test(v.lang)||!N));
+    voices=[...ca,...es];
+    // Noms amables, com fa ePrex: "Català (Espanya) · Veu 1 · en línia"
+    const num={};
+    for(const v of voices){const k=v.lang+'|'+base(v);if(!(k in num))num[k]=Object.keys(num).filter(x=>x.startsWith(v.lang+'|')).length+1;v.nice=N
+      ?`${LANG[v.lang.slice(0,2)]||v.lang} (${COUNTRY[v.lang.split('-')[1]]||v.lang}) · Veu ${num[k]} · ${online(v)?'en línia':'al mòbil'}`
+      :`${v.name} · ${v.lang}`}
+    const sel=$('tvoice');
+    sel.innerHTML='<option value="">Automàtica (català en línia)</option>'+voices.map(v=>`<option value="${String(v.voiceURI).replace(/"/g,'&quot;')}">${online(v)?'★ ':''}${String(v.nice).replace(/</g,'&lt;')}</option>`).join('');
+    sel.value=voices.some(v=>v.voiceURI===cfg.voice)?cfg.voice:'';
+    $('thint').hidden=ca.length>0;$('tinstall').hidden=!N||ca.length>0;
+    $('tnow').textContent=voices.length?'Ara: '+(pickVoice()?.nice||'veu per defecte'):'';
+  }
+  function pickVoice(){return voices.find(v=>v.voiceURI===cfg.voice)||voices.find(v=>v.lang?.toLowerCase().startsWith('ca'))||null}
+  // Si la veu en línia falla (sense cobertura), es torna a provar amb la mateixa veu local
+  const localOf=v=>voices.find(x=>x!==v&&base(x)===base(v)&&!online(x));
+  async function speak(text){
+    let v=pickVoice();
+    if(N){
+      try{await N.speak({text,lang:v?v.lang:'ca-ES',rate:cfg.rate,pitch:cfg.pitch,voice:v?v.index:-1})}
+      catch(e){const l=v&&online(v)&&localOf(v);if(!l)throw e;await N.speak({text,lang:l.lang,rate:cfg.rate,pitch:cfg.pitch,voice:l.index})}
+      return;
+    }
+    return new Promise((res,rej)=>{
+      const u=new SpeechSynthesisUtterance(text);
+      u.lang=v?v.lang:'ca-ES';if(v)u.voice=v;u.rate=cfg.rate;u.pitch=cfg.pitch;
+      u.onend=()=>res();u.onerror=e=>(e.error==='interrupted'||e.error==='canceled')?res():rej(e);
+      synth.speak(u);
+    });
+  }
+  async function read(cur){
+    while(cur===session&&idx<chunks.length){
+      const c=chunks[idx];highlight(c);ui();
+      try{await speak(c.text)}catch(e){if(cur!==session)return;stop();$('tsec').textContent='No s\'ha pogut llegir';return}
+      if(cur!==session)return;idx++;
+    }
+    if(cur===session)stop();
+  }
+  function fromCurrent(){cancel();state='playing';ui();read(++session)}
+  function start(){chunks=collect();if(!chunks.length)return;idx=0;fromCurrent()}
+  function pause(){session++;state='paused';cancel();ui()}
+  function stop(){const was=state!=='idle';session++;state='idle';chunks=[];idx=0;highlight(null);if(was&&ok)cancel();$('tset').hidden=true;ui()}
+  function skip(d){const t=idx+d;if(t<0||t>=chunks.length)return;idx=t;highlight(chunks[t]);ui();if(state==='playing')fromCurrent()}
+  function ui(){
+    const on=state!=='idle';$('player').hidden=!on;document.body.classList.toggle('playing',on);
+    $('tplay').textContent=state==='playing'?'❚❚':'▶';$('tplay').setAttribute('aria-label',state==='playing'?'Pausa':'Continua');
+    $('trate').textContent=(+cfg.rate.toFixed(1))+'×';
+    $('tsec').textContent=chunks[idx]?.sec||'';$('tsec').style.opacity=state==='paused'?.5:1;
+    $('tprog').style.transform=`scaleX(${chunks.length?(idx+1)/chunks.length:0})`;
+    $('trates').innerHTML=RATES.map(r=>`<button role="radio" aria-checked="${Math.abs(r-cfg.rate)<.01}" data-r="${r}">${r}×</button>`).join('');
+    $('tpitch').value=cfg.pitch;$('tpv').textContent=(+cfg.pitch).toFixed(1);
+  }
+  const restart=()=>{save();ui();if(state==='playing')fromCurrent()};
+  if(ok){
+    loadVoices();if(synth&&!N)synth.addEventListener?.('voiceschanged',loadVoices);
+    $('tinstall').onclick=()=>N&&N.openInstall();
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&N)loadVoices()});
+    $('tplay').onclick=()=>state==='playing'?pause():state==='paused'?fromCurrent():start();
+    $('tprev').onclick=()=>skip(-1);$('tnext').onclick=()=>skip(1);$('tstop').onclick=stop;
+    $('trate').onclick=()=>{cfg.rate=RATES.find(r=>r>cfg.rate+.01)??RATES[0];restart()};
+    $('trates').onclick=e=>{const r=e.target.closest('[data-r]');if(r){cfg.rate=+r.dataset.r;restart()}};
+    $('tpitch').onchange=e=>{cfg.pitch=+e.target.value;restart()};
+    $('tpitch').oninput=e=>$('tpv').textContent=(+e.target.value).toFixed(1);
+    $('tvoice').onchange=e=>{cfg.voice=e.target.value;$('tnow').textContent='Ara: '+(pickVoice()?.nice||'veu per defecte');restart()};
+    $('tcfg').onclick=()=>{const h=!$('tset').hidden;$('tset').hidden=h;$('tcfg').setAttribute('aria-expanded',String(!h))};
+    addEventListener('keydown',e=>{if(e.key==='Escape')$('tset').hidden=true});
+  }
+  return{ok,start,stop};
+})();
+
+const mmss=s=>{s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const audSrc=c=>'audio/'+AUD[c].file+'?v='+AUD[c].hash;
+/* Àudios gravats amb veu neuronal (web/audio, generats amb tools/genera_audios.py) */
+const aud=(()=>{
+  const $=x=>document.getElementById(x),el=new Audio(),RATES=[0.8,1,1.2,1.5];
+  let cur=null,rate=1;el.preload='metadata';
+  try{rate=+localStorage.getItem('arate')||1}catch(e){}
+  function ui(){
+    const on=!!cur;$('aplayer').hidden=!on;document.body.classList.toggle('playing',on||!$('player').hidden);
+    $('aplay').textContent=el.paused?'▶':'❚❚';$('aplay').setAttribute('aria-label',el.paused?'Reprodueix':'Pausa');
+    const d=el.duration||(cur&&AUD[cur]?.dur)||0;$('aseek').max=d||100;$('aseek').value=el.currentTime;
+    $('atime').textContent=mmss(el.currentTime)+(innerWidth<420?'':' / '+mmss(d));$('arate').textContent=rate+'×';
+  }
+  function play(c){
+    tts.stop();
+    if(cur!==c){cur=c;el.src=audSrc(c);}
+    el.playbackRate=rate;el.play().catch(()=>{});ui();
+    if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:c+'. '+by[c].t,artist:'Santuari de la Mare de Déu de la Salut',album:'Audioguia'});
+      navigator.mediaSession.setActionHandler('seekbackward',()=>skip(-10));navigator.mediaSession.setActionHandler('seekforward',()=>skip(10));}
+  }
+  function skip(d){el.currentTime=Math.max(0,Math.min((el.duration||0),el.currentTime+d));ui()}
+  function stop(){if(!cur)return;el.pause();cur=null;ui()}
+  async function saveAll(btn){
+    if(!('caches' in window)){$('dlmsg').textContent='Aquest navegador no pot desar els àudios.';return}
+    btn.disabled=true;const ks=Object.keys(AUD);let n=0;
+    try{
+      const cache=await caches.open('salut-audio');
+      const want=new Set(ks.map(k=>new URL(audSrc(k),location.href).href));
+      for(const r of await cache.keys())if(!want.has(r.url))await cache.delete(r);
+      for(const k of ks){const u=audSrc(k);if(!(await cache.match(u)))await cache.add(u);n++;$('dlmsg').textContent=`Desant àudios… ${n} de ${ks.length}`;}
+      $('dlmsg').textContent='Fet: els àudios ja són al mòbil i funcionen sense cobertura.';btn.hidden=true;
+    }catch(e){$('dlmsg').textContent=`No s'han pogut desar tots els àudios (${n} de ${ks.length}). Torna-ho a provar amb connexió.`;btn.disabled=false}
+  }
+  el.addEventListener('timeupdate',ui);el.addEventListener('play',ui);el.addEventListener('pause',ui);el.addEventListener('loadedmetadata',ui);
+  el.addEventListener('ended',()=>{ui();const i=S.indexOf(by[cur]),nx=S[i+1];$('atime').textContent=nx?'Fet. Següent: '+nx.c:'Fi';});
+  el.addEventListener('error',()=>{if(!cur)return;const c=cur;stop();const b=document.getElementById('ttsgo');if(b){b.hidden=false;document.getElementById('ttsinfo').textContent="L'àudio no s'ha pogut carregar: escolta-ho amb la veu del dispositiu"}});
+  $('aplay').onclick=()=>{el.paused?el.play().catch(()=>{}):el.pause()};
+  $('aback').onclick=()=>skip(-10);$('afwd').onclick=()=>skip(10);$('astop').onclick=stop;
+  $('aseek').oninput=e=>{el.currentTime=+e.target.value;ui()};
+  $('arate').onclick=()=>{rate=RATES.find(r=>r>rate+.01)??RATES[0];el.playbackRate=rate;try{localStorage.setItem('arate',rate)}catch(e){}ui()};
+  return{play,stop,saveAll};
+})();
+
+function route(){
+  tts.stop();aud.stop();
+  const h=location.hash.slice(1);const m=h.match(/^obra-(\d+)(?:-(\d+))?$/);
+  const c=m?(m[2]?m[1]+'.'+m[2]:m[1]):null;
+  if(c&&by[c])stop(c);else index();
+}
+window.addEventListener('hashchange',route);route();
+fetch('audio/index.json').then(r=>r.ok?r.json():{}).then(j=>{AUD=j||{};if(Object.keys(AUD).length)route()}).catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>

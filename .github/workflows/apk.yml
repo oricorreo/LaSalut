@@ -1,0 +1,32 @@
+name: Compila l'APK
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Genera els àudios"]
+    types: [completed]
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '21'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22', cache: npm, cache-dependency-path: app/package-lock.json}
+      - uses: android-actions/setup-android@v3
+      - run: npm ci
+      - run: npm run sync
+      - name: Compila
+        run: |
+          chmod +x android/gradlew
+          cd android && ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audioguia-santuari-salut-apk
+          path: app/android/app/build/outputs/apk/debug/app-debug.apk
